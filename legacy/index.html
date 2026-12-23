@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Dashboard</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: auto; padding: 20px; background: #f5f5f5; }
+    nav { background: #2563eb; color: white; padding: 14px 20px; border-radius: 8px; margin-bottom: 30px; display: flex; gap: 20px; align-items: center; }
+    nav a { color: white; text-decoration: none; }
+    section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    h2 { margin-top: 0; }
+    input[type="text"] { padding: 8px; width: 70%; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 8px 14px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; margin-left: 6px; }
+    li { padding: 8px; margin: 6px 0; background: #f9f9f9; border-radius: 6px; list-style: none; display: flex; align-items: center; gap: 10px; }
+    .done { text-decoration: line-through; color: gray; }
+    .badge { padding: 3px 10px; border-radius: 20px; font-size: 13px; font-weight: bold; }
+    .pending { background: #fef3c7; color: #92400e; }
+    .completed { background: #dcfce7; color: #15803d; }
+    .card { background: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 14px; margin-bottom: 10px; }
+    .card h3 { margin: 0 0 6px; }
+    .card p { margin: 0 0 10px; color: gray; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <b>Daily Dashboard</b>
+    <a href="#tasks">Tasks</a>
+    <a href="#habits">Habits</a>
+    <a href="#routines">Routines</a>
+  </nav>
+
+  <section id="tasks">
+    <h2>Task Manager</h2>
+    <input type="text" id="taskInput" placeholder="Enter a task..." />
+    <button onclick="addTask()">Add</button>
+    <ul id="taskList" style="padding:0; margin-top:14px;"></ul>
+  </section>
+
+  <section id="habits">
+    <h2>Habit Tracker</h2>
+    <ul id="habitList" style="padding:0;"></ul>
+  </section>
+
+  <section id="routines">
+    <h2>Daily Routines</h2>
+    <div id="routineList"></div>
+  </section>
+
+  <script>
+    // Task Manager
+    function addTask() {
+      const input = document.getElementById("taskInput");
+      if (!input.value.trim()) return;
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <input type="checkbox" onchange="toggleTask(this)">
+        <span>${input.value.trim()}</span>
+        <span class="badge pending" style="margin-left:auto">Pending</span>
+      `;
+      document.getElementById("taskList").appendChild(li);
+      input.value = "";
+    }
+
+    function toggleTask(cb) {
+      const span = cb.nextElementSibling;
+      const badge = span.nextElementSibling;
+      span.classList.toggle("done", cb.checked);
+      badge.textContent = cb.checked ? "Done" : "Pending";
+      badge.className = "badge " + (cb.checked ? "completed" : "pending");
+    }
+
+    // Habit Tracker
+    const habits = ["Drink Water", "Exercise", "Read"];
+    habits.forEach((h, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span style="flex:1">${h}</span>
+        <span class="badge pending" id="hb${i}">Not Done</span>
+        <button onclick="toggleHabit(${i})">Toggle</button>
+      `;
+      document.getElementById("habitList").appendChild(li);
+    });
+
+    function toggleHabit(i) {
+      const badge = document.getElementById("hb" + i);
+      const done = badge.textContent === "Not Done";
+      badge.textContent = done ? "Done" : "Not Done";
+      badge.className = "badge " + (done ? "completed" : "pending");
+    }
+
+    // Daily Routines
+    const routines = [
+      { title: "Morning Walk",  desc: "30 minute walk in the park",   status: "Pending"   },
+      { title: "Team Meeting",  desc: "Daily standup at 9 AM",        status: "Completed" },
+      { title: "Evening Study", desc: "Review today's lecture notes", status: "Pending"   },
+    ];
+
+    routines.forEach((r, i) => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${r.title}</h3>
+        <p>${r.desc}</p>
+        <span class="badge ${r.status === 'Completed' ? 'completed' : 'pending'}" id="rs${i}">${r.status}</span>
+        <button onclick="toggleRoutine(${i})" style="margin-left:10px">Toggle</button>
+      `;
+      document.getElementById("routineList").appendChild(div);
+    });
+
+    function toggleRoutine(i) {
+      const badge = document.getElementById("rs" + i);
+      const done = badge.textContent === "Pending";
+      badge.textContent = done ? "Completed" : "Pending";
+      badge.className = "badge " + (done ? "completed" : "pending");
+    }
+  </script>
+
+</body>
+</html>
