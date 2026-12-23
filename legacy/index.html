@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily Dashboard</title>
   <style>
     body { font-family: sans-serif; max-width: 800px; margin: auto; padding: 20px; background: #f5f5f5; }
@@ -54,9 +56,10 @@
       const li = document.createElement("li");
       li.innerHTML = `
         <input type="checkbox" onchange="toggleTask(this)">
-        <span>${input.value.trim()}</span>
+        <span></span>
         <span class="badge pending" style="margin-left:auto">Pending</span>
       `;
+      li.querySelector("span").textContent = input.value.trim();
       document.getElementById("taskList").appendChild(li);
       input.value = "";
     }
