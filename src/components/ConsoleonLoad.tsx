@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 
 function ConsoleOnLoad() {
@@ -7,7 +7,7 @@ function ConsoleOnLoad() {
     const message= "Welcome to the Console On Load component!"; // Message to display in the alert
 
     useEffect(() => {
-       alert(message); // Show an alert with the message when the component loads
+       console.info(message); // Log a message with the message when the component loads
     }, []); // Empty dependency array ensures this runs only once on mount
 
 return (

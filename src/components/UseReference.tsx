@@ -1,13 +1,13 @@
 import { useRef } from "react";
 
 function ChangeInputColor() {
-  const inputRef = useRef();
+  const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <div>
-      <input ref={inputRef} />
+      <input ref={inputRef} aria-label="Color demo input" />
       <button
-        onClick={() => (inputRef.current.style.backgroundColor = "yellow")}
+        onClick={() => { if (inputRef.current) inputRef.current.style.backgroundColor = "yellow"; }}
       >
         Change Color
       </button>
