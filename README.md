@@ -27,7 +27,11 @@ Open the local address printed by Vite. Run `npm run build` for a production bun
 
 Open `legacy/index.html` directly in a browser. The original vanilla HTML/CSS/JavaScript implementation has a separate set of example tasks, habits and routines; it does not use React or require npm.
 
-## Browser tests
+## Tests
+
+Run `npm test` to compile the application and exercise the built JavaScript using a simulated DOM, including task controls, habit and routine toggles, and safe task input in the static prototype. This suite does not verify real-browser rendering.
+
+### Optional real-browser tests
 
 With Python 3 and Playwright installed, first build and serve the React app:
 

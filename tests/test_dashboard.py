@@ -8,15 +8,15 @@ BASE = os.environ.get("DASHBOARD_URL", "http://localhost:4173")
 class DashboardTests(TestCase):
     def setUp(self):
         self.engine = sync_playwright().start()
+        self.addCleanup(self.engine.stop)
         executable = os.environ.get("CHROMIUM_PATH")
         self.browser = self.engine.chromium.launch(executable_path=executable)
+        self.addCleanup(self.browser.close)
         self.page = self.browser.new_page()
         self.errors = []
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
 
     def tearDown(self):
-        self.browser.close()
-        self.engine.stop()
         self.assertEqual(self.errors, [])
 
     def test_tasks(self):
