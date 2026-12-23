@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 function TaskManager() {
-    const [tasks, setTasks] = useState([]);
+    const [tasks, setTasks] = useState<string[]>([]);
     const [text, setText] = useState("");
 
 

@@ -1,7 +1,7 @@
-import React from 'react';
 
 
-function RoutineCard(props) {
+
+function RoutineCard(props: { title: string; desc: string; status: string }) {
   return (
     
     <div className="card">

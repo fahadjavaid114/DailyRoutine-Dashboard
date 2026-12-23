@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import '../style.css'; 
 
 function HabitTracker() {
@@ -9,7 +9,7 @@ function HabitTracker() {
         { id: 3, name: 'Gym Time', completed: false }
     ]);
 
-    const changeHabit = (id) => {
+    const changeHabit = (id: number) => {
         habits.forEach(habit => {
             if (habit.id === id) {
                 habit.completed = !habit.completed;

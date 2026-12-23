@@ -1,9 +1,9 @@
 import '../style.css';
-import React from 'react';
 
-function Propss(props) {
+
+function Propss(props: { name: string; age: number; city: string }) {
 return (
-<div class='welcome-container'>
+<div className='welcome-container'>
   <h3>Name: {props.name}</h3>
   <p>Age: {props.age}</p>
   <p>City: {props.city}</p>
