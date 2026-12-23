@@ -1,85 +1,24 @@
-
-.navbar {
-  background-color: rgb(21, 21, 61);
-  color: white;
-  border-radius: 5px;
-  padding:10px 10px ;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-}
-
-/* When a task is done */
-.done {
-  color: gray;
-  text-decoration: line-through;
-}
-
-/* When a task is still pending */
-.pending {
-  color: blue;
-  font-weight: bold;
-}
-
-.nomi {
-  list-style: none;
-  display:flex;
-  gap: 20px;
-}
-
-.nomi a {
-  text-decoration: none;         
-  color: #ffffff;               
-}
-
-
-.HabitMain-container h2 {
-background-color: rgb(107, 17, 17);
-color: white;
-border-radius: 5px;
-padding: 10px;
-   
-}
-.HabitMain-container li {
-  list-style: none;
-  border: #ffffff 3px solid;
-  background-color: rgb(213, 213, 220);
-   border-radius: 10px;
-    padding: 12px;
-    width: 200px;
-    font-size: large;
-    font-weight: 500;
-}
-
-.is-done {
-  color: green;
-  text-decoration: line-through;
-  cursor: pointer;
-}
-
-.not-done {
-  color: red;
-  cursor: pointer;
-}
-
-
-
-
-.card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 15px;
-  width: 200px;
-  margin-top: 10px;
-}
-
-.done { color: rgb(6, 170, 6); font-weight: bold; }
-.pending { color: rgb(255, 0, 0); font-weight: bold; }
-
-.RoutineTitle{
-background-color: rgb(107, 17, 17);
-color: white;
-border-radius: 5px;
-padding: 10px;
-}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1000px; padding: 1rem; font: 16px/1.5 system-ui, sans-serif; background: #f4f6f9; color: #1b2332; }
+.navbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1rem; background: #212a50; color: white; border-radius: .7rem; }
+.navbar h1 { margin: 0; font-size: 1.3rem; }
+.nomi { list-style: none; display: flex; flex-wrap: wrap; gap: 1rem; margin: 0; padding: 0; }
+.nomi a { color: white; text-decoration: underline; }
+section { background: white; padding: 1.1rem; border-radius: .7rem; margin-top: 1rem; }
+h2 { margin-top: 0; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+input:not([type=checkbox]) { max-width: 100%; border: 1px solid #7482a0; padding: .55rem; border-radius: .3rem; }
+button { background: #294bbb; color: white; border: none; border-radius: .35rem; padding: .55rem .8rem; cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #c45a04; outline-offset: 3px; }
+section ul { list-style: none; padding: 0; }
+section li { display: flex; gap: .6rem; align-items: center; padding: .5rem; margin: .5rem 0; background: #eef2f7; border-radius: .35rem; overflow-wrap: anywhere; }
+section li label { flex: 1; }
+input[type=checkbox] { margin-right: .5rem; }
+.done, .is-done { color: #17693c; font-weight: 600; }
+.pending, .not-done { color: #854909; }
+.routine-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: .8rem; }
+.card { border: 1px solid #c4cedf; border-radius: .6rem; padding: .8rem; }
+.card h3 { margin: 0; }
+details summary { cursor: pointer; font-weight: 700; }
+details > div, details > p { margin-top: .75rem; }
