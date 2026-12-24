@@ -1,8 +1,8 @@
 # Daily Routine Dashboard
 
-A daily productivity dashboard created by **Fahad Javaid** as a Web Technologies semester exercise. The project includes both the original standalone HTML/JavaScript prototype and its later React + TypeScript iteration.
+**Live demo:** [https://fahadjavaid114.github.io/DailyRoutine-Dashboard/](https://fahadjavaid114.github.io/DailyRoutine-Dashboard/)
 
-**Live demo:** [Open on GitHub Pages](https://fahadjavaid114.github.io/DailyRoutine-Dashboard/)
+A daily productivity dashboard created by **Fahad Javaid** as a Web Technologies semester exercise. The project includes both the original standalone HTML/JavaScript prototype and its later React + TypeScript iteration.
 
 ## Features
 
@@ -14,7 +14,14 @@ A daily productivity dashboard created by **Fahad Javaid** as a Web Technologies
 
 The data is illustrative and stays in memory during the session. Reloading resets it. No account, server, database, analytics, or persistent storage is used.
 
-## Run locally
+## Local run setup
+
+Clone the repository (or download its ZIP and open the extracted folder):
+
+```sh
+git clone https://github.com/fahadjavaid114/DailyRoutine-Dashboard.git
+cd DailyRoutine-Dashboard
+```
 
 Use Node.js 20.19+ or 22.12+ (a supported current LTS is recommended).
 
