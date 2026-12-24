@@ -2,6 +2,8 @@
 
 A daily productivity dashboard created by **Fahad Javaid** as a Web Technologies semester exercise. The project includes both the original standalone HTML/JavaScript prototype and its later React + TypeScript iteration.
 
+**Live demo:** [Open on GitHub Pages](https://fahadjavaid114.github.io/DailyRoutine-Dashboard/)
+
 ## Features
 
 - Add, complete and remove tasks; ignore blank input.
@@ -58,4 +60,6 @@ Set `CHROMIUM_PATH` to use an existing Chromium executable, or `DASHBOARD_URL` i
 - `legacy/index.html`: standalone earlier iteration
 - `tests/`: browser smoke tests
 
-No deployment is configured.
+## GitHub Pages deployment
+
+The published static assets are on the separate `gh-pages` branch. To rebuild after source updates, use the locked dependencies and repository-specific base: `npm ci` then `npm run build -- --base=/DailyRoutine-Dashboard/`. Publish only the generated `dist/` files and `.nojekyll` to that branch.
